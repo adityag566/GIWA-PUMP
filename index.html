@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GIWA PUMP</title>
+  <style>
+    body {
+      margin: 0;
+      background: #10131c;
+      color: #f4f5fa;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      padding: 22px 6%;
+      background: #191e2c;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    main {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 0 24px;
+    }
+    h1 { font-size: 42px; margin-bottom: 12px; }
+    p { color: #aab3c8; line-height: 1.6; }
+    .brand { color: #9b8cff; font-size: 24px; font-weight: bold; }
+    .badge {
+      background: #292544;
+      color: #c8bdff;
+      padding: 8px 14px;
+      border-radius: 20px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .card {
+      background: #191e2c;
+      border: 1px solid #30374a;
+      border-radius: 16px;
+      padding: 24px;
+    }
+    h2 { font-size: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="brand">GIWA PUMP</span>
+    <span class="badge">Testnet Demo</span>
+  </header>
+  <main>
+    <h1>GIWA PUMP Launchpad</h1>
+    <p>Explore the GIWA Sepolia launchpad interface.</p>
+    <div class="cards">
+      <section class="card">
+        <h2>Create Token</h2>
+        <p>Token creation preview.</p>
+      </section>
+      <section class="card">
+        <h2>Bonding Curve</h2>
+        <p>Market activity preview.</p>
+      </section>
+      <section class="card">
+        <h2>Graduation</h2>
+        <p>Graduation progress preview.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
