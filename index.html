@@ -1,663 +1,166 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GIWA PUMP | Launchpad</title>
-
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GIWA PUMP · GIWA Sepolia testnet</title>
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  background:#090e19;
-  color:#eef2ff;
-  font-family:Arial,sans-serif;
-}
-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:12px;
-  padding:18px 5%;
-  background:#111a2b;
-  border-bottom:1px solid #293650;
-}
-.brand{
-  font-size:26px;
-  font-weight:900;
-  color:#b9a8ff;
-  letter-spacing:2px;
-}
-main{
-  max-width:1400px;
-  margin:auto;
-  padding:25px 5%;
-}
-h1{font-size:clamp(32px,5vw,54px)}
-h2,h3{margin-top:0}
-p,small{color:#a8b5cd;line-height:1.5}
-button,input{
-  font:inherit;
-  border-radius:10px;
-  padding:12px;
-  border:1px solid #33415b;
-}
-button{
-  background:#9b87ff;
-  color:#101326;
-  font-weight:bold;
-  cursor:pointer;
-  transition:transform .2s,box-shadow .2s;
-}
-button:hover{
-  transform:translateY(-2px);
-  box-shadow:0 0 20px #9b87ff55;
-}
-button:disabled{
-  opacity:.45;
-  cursor:not-allowed;
-}
-.alt{
-  background:#202c40;
-  color:white;
-}
-.buy{background:#36d5a0}
-.sell{background:#ff7088}
-.actions{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  align-items:center;
-}
-.panel,.tile{
-  background:linear-gradient(145deg,#172237,#101827);
-  border:1px solid #293650;
-  border-radius:16px;
-  padding:20px;
-}
-.layout{
-  display:grid;
-  grid-template-columns:1fr 2.7fr;
-  gap:18px;
-  margin-top:20px;
-}
-.tile{
-  width:100%;
-  text-align:left;
-  color:white;
-  margin-bottom:10px;
-  transition:.2s;
-}
-.tile:hover,.tile.active{
-  border-color:#9b87ff;
-  box-shadow:0 0 15px #9b87ff33;
-}
-.tile b,.tile small{display:block}
-input{
-  width:100%;
-  background:#0c1423;
-  color:white;
-  margin:8px 0 14px;
-}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
-  gap:10px;
-  margin:16px 0;
-}
-.stat{
-  background:#0c1423;
-  padding:14px;
-  border-radius:10px;
-}
-.stat b{display:block;margin-top:6px}
-canvas{
-  width:100%;
-  background:#0c1423;
-  border-radius:12px;
-}
-.trade{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-  margin:15px 0;
-}
-.meter{
-  display:flex;
-  height:12px;
-  border-radius:8px;
-  overflow:hidden;
-  background:#33415b;
-}
-.meter span{transition:width .3s}
-progress{
-  width:100%;
-  accent-color:#9b87ff;
-}
-dialog{
-  background:#172237;
-  color:white;
-  border:1px solid #40506b;
-  border-radius:18px;
-  width:min(440px,94%);
-  padding:24px;
-}
-dialog::backdrop{background:#000a}
-.history{
-  padding:12px 0;
-  border-bottom:1px solid #293650;
-}
-.green{color:#36d5a0}
-.red{color:#ff7088}
-#notice{color:#c4b7ff}
-footer{
-  padding:25px 5%;
-  color:#8797b2;
-  font-size:12px;
-}
-@media(max-width:760px){
-  .layout{grid-template-columns:1fr}
-  .panel{padding:14px}
-}
-</style>
-</head>
+:root{color-scheme:dark;--bg:#0b1020;--p:#141c30;--l:#2b3754;--t:#eef2ff;--m:#9fadc9;--a:#ffcf4a;--g:#35d49a;--r:#ff6f88}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px system-ui,sans-serif}
+header,main{max-width:1200px;margin:auto;padding:16px}header,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+h1{margin:0;color:var(--a)}.grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px}
+.box{background:var(--p);border:1px solid var(--l);border-radius:12px;padding:16px;margin-bottom:16px}
+button,input,select{font:inherit;padding:10px;border-radius:8px;border:1px solid var(--l);background:var(--bg);color:var(--t)}
+input,select{width:100%;margin:4px 0}button{cursor:pointer}button:hover{box-shadow:0 0 14px #ffcf4a66}
+.main{background:var(--a);color:#161100;font-weight:700}#list button{width:100%;text-align:left;margin-top:6px}
+canvas{width:100%;background:var(--bg);border-radius:8px}progress{width:100%;accent-color:var(--a)}
+#msg{color:var(--a);overflow-wrap:anywhere;min-height:1.4em}small{color:var(--m);overflow-wrap:anywhere}
+.bar{height:10px;background:var(--r);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>GIWA PUMP</h1><div class="row"><button id="snd">Sound: Off</button><button id="con" class="main">Connect wallet</button></div></header>
+<main><div id="msg" role="status">Testnet only. Loading SDK…</div>
+<div class="grid"><aside>
+<div class="box"><h3>Create token</h3><input id="nm" placeholder="Token name" maxlength="40"><input id="sy" placeholder="Symbol" maxlength="10">
+<label>Launch config<select id="cfg"></select></label><button id="mk" class="main">Create on chain</button></div>
+<div class="box"><h3>Tokens</h3><input id="q" placeholder="Search, or paste a curve address"><div id="list"></div><button id="more">Load older launches</button></div>
+</aside><section class="box">
+<h2 id="title">Pick a token</h2><small id="info"></small>
+<canvas id="ch" width="800" height="300"></canvas>
+<p id="pt"></p><div class="bar"><i id="pb" style="width:0"></i></div>
+<h3>Graduation</h3><progress id="gp" max="100" value="0"></progress><div id="gt"></div>
+<h3>Trade</h3><select id="side"><option value="buy">Buy (pay WETH)</option><option value="sell">Sell (pay tokens)</option></select>
+<input id="amt" inputmode="decimal" placeholder="Amount, e.g. 0.001">
+<div class="row"><button id="wrap">Wrap this much ETH to WETH</button><button id="pv" class="main">Preview trade</button></div>
+<p id="qt"></p><button id="ok" class="main" hidden>Confirm and sign</button>
+<h3>Recent trades</h3><div id="hist"></div>
+</section></div></main>
+<script type="module">
+const $=i=>document.getElementById(i), say=m=>$('msg').textContent=m;
+let V,S,pc,wc,me,cur,state,dec=6,sym='',plan,from,tokens=[],snd=false,ac,busy=false;
+const beep=f=>{if(!snd)return;const o=ac.createOscillator(),g=ac.createGain();g.gain.value=.04;o.frequency.value=f;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.15)};
+$('snd').onclick=()=>{ac??=new AudioContext();ac.resume();snd=!snd;$('snd').textContent='Sound: '+(snd?'On':'Off');beep(500)};
+const run=fn=>async()=>{if(busy)return;busy=true;try{await fn()}catch(e){say('Error: '+(e.shortMessage||e.message))}busy=false};
+try{
+  [V,S]=await Promise.all([import('https://esm.sh/viem@2.55.18'),import('https://esm.sh/@ammora-protocol/sdk@0.4.4?deps=viem@2.55.18')]);
+}catch(e){say('SDK failed to load: '+e.message);throw e}
+const chain={id:91342,name:'GIWA Sepolia',nativeCurrency:{name:'Ether',symbol:'ETH',decimals:18},rpcUrls:{default:{http:['https://sepolia-rpc.giwa.io']}},blockExplorers:{default:{name:'Explorer',url:'https://sepolia-explorer.giwa.io'}},contracts:{multicall3:{address:'0xcA11bde05977b3631167028862bE2a173976CA11'}}};
+pc=V.createPublicClient({chain,transport:V.http()});
+const L=S.giwaSepoliaAutoRouteDeployment.contracts.launch, WETH='0x4200000000000000000000000000000000000006';
+const core={configRegistry:L.configRegistry,launchFactory:L.factory,graduationAdapter:L.graduationAdapter,feePolicy:L.feePolicy};
+const erc=V.parseAbi(['function name() view returns (string)','function symbol() view returns (string)','function decimals() view returns (uint8)','function balanceOf(address) view returns (uint256)','function deposit() payable']);
+const read=(address,functionName,args)=>pc.readContract({address,abi:erc,functionName,args});
 
-<body>
+async function connect(){
+  if(!window.ethereum)throw Error('Open this page in MetaMask or Rabby.');
+  const w=V.createWalletClient({chain,transport:V.custom(window.ethereum)});
+  [me]=await w.requestAddresses();
+  try{await w.switchChain({id:chain.id})}catch{await w.addChain({chain});await w.switchChain({id:chain.id})}
+  wc=w;$('con').textContent=me.slice(0,6)+'…'+me.slice(-4);say('Wallet connected on GIWA Sepolia.');
+}
+$('con').onclick=run(connect);
+async function send(tx){
+  if(!wc)await connect();
+  await pc.call({account:me,to:tx.to,data:tx.data,value:tx.value??0n});
+  say('Sign the transaction in your wallet…');
+  const hash=await wc.sendTransaction({account:me,chain,to:tx.to,data:tx.data,value:tx.value??0n});
+  say('Waiting for confirmation: '+hash);
+  const r=await pc.waitForTransactionReceipt({hash});
+  if(r.status!=='success')throw Error('Transaction reverted: '+hash);
+  say('Confirmed: '+hash);beep(700);return r;
+}
 
-<header>
-  <div class="brand">GIWA PUMP</div>
-  <div class="actions">
-    <button class="alt" id="sound">Sound: Off</button>
-    <button id="wallet">Connect Demo Wallet</button>
-  </div>
-</header>
-
-<main>
-  <small>GIWA SEPOLIA · DEMO TERMINAL</small>
-  <h1>Launchpad Terminal</h1>
-  <p>Explore simulated token markets.</p>
-
-  <div class="actions">
-    <button id="create">+ Create Demo Token</button>
-    <small id="balance"></small>
-  </div>
-
-  <p id="notice" role="status"></p>
-
-  <div class="layout">
-
-    <aside class="panel">
-      <h2>Token Markets</h2>
-      <input id="search" placeholder="Search token">
-      <div id="list"></div>
-    </aside>
-
-    <section class="panel">
-      <p id="empty">Create a token to open the terminal.</p>
-
-      <div id="terminal" hidden>
-        <h2 id="title"></h2>
-        <div class="stats" id="stats"></div>
-
-        <h3>Candlestick Chart</h3>
-        <small>Green: Buy | Red: Sell</small>
-        <canvas id="chart" width="800" height="340"></canvas>
-
-        <h3 style="margin-top:20px">Buy / Sell Pressure</h3>
-        <div class="meter">
-          <span id="buybar" style="background:#36d5a0"></span>
-          <span id="sellbar" style="background:#ff7088"></span>
-        </div>
-        <p id="pressure"></p>
-
-        <h3>Trade</h3>
-        <label>Token Quantity</label>
-        <input id="qty" type="number" min="0.0001"
-               step="any" value="10">
-
-        <div class="trade">
-          <button class="buy" id="buy">Preview Buy</button>
-          <button class="sell" id="sell">Preview Sell</button>
-        </div>
-
-        <h3>Graduation Progress</h3>
-        <progress id="progress" max="100" value="0"></progress>
-        <p id="graduation"></p>
-
-        <h3>Trade History</h3>
-        <div id="history"></div>
-      </div>
-    </section>
-
-  </div>
-</main>
-
-<footer>
-  GIWA PUMP · Educational simulation only.
-  No real blockchain transactions.
-</footer>
-
-<dialog id="createDialog">
-  <h2>Create Demo Token</h2>
-  <form id="createForm">
-    <label>Token Name</label>
-    <input id="name" required maxlength="40"
-           placeholder="Example: GIWA CAT">
-
-    <label>Token Symbol</label>
-    <input id="symbol" required maxlength="10"
-           pattern="[A-Za-z0-9]{2,10}" placeholder="GCAT">
-
-    <div class="actions">
-      <button>Create Token</button>
-      <button type="button" class="alt" id="cancel">Cancel</button>
-    </div>
-  </form>
-</dialog>
-
-<dialog id="preview">
-  <h2>Confirm Demo Trade</h2>
-  <p id="quote"></p>
-  <div class="actions">
-    <button id="confirm">Confirm</button>
-    <button class="alt" id="back">Cancel</button>
-  </div>
-</dialog>
-
-<script>
-const $=id=>document.getElementById(id);
-const KEY="giwa-pump-pro-demo-v1";
-
-const initial=()=>({
-  connected:false,
-  balance:100,
-  tokens:[],
-  selected:null
+async function loadConfigs(){
+  const b=await pc.getBlockNumber(), next=await S.getAmmoraV4NextConfigId(pc,core.configRegistry,b);
+  for(let id=next-1n;id>0n&&id>next-15n;id--){
+    if(id===6n)continue;
+    try{const c=await S.getAmmoraV4ConfigAtBlock(pc,core.configRegistry,id,b);
+      if(!c.enabled||c.config.quoteToken.toLowerCase()!==WETH||!c.config.migrationBaseThreshold)continue;
+      const o=new Option(`#${id} · fee ${c.config.cliffFeeBps/100}% · goal ${V.formatEther(c.config.migrationQuoteThreshold)} WETH`,String(id));
+      $('cfg').add(o);
+    }catch{}
+  }
+}
+$('mk').onclick=run(async()=>{
+  const name=$('nm').value.trim(),symbol=$('sy').value.trim().toUpperCase(),id=$('cfg').value;
+  if(!name||!symbol||!id)throw Error('Enter a name, symbol and config.');
+  if(!wc)await connect();
+  const c=await S.getAmmoraV4ConfigAtBlock(pc,core.configRegistry,BigInt(id),await pc.getBlockNumber());
+  const uri='data:application/json,'+encodeURIComponent(JSON.stringify({name,symbol}));
+  const tx=S.buildCreateAmmoraV4Launch({name,symbol,metadataURI:uri,creatorMetadataURI:uri,tokenDecimals:c.config.tokenDecimals,callback:V.zeroAddress,callbackData:'0x'},BigInt(id),c.config.poolCreationFee);
+  if(!confirm(`Create ${symbol}? Creation fee ${V.formatEther(tx.value)} ETH + gas (testnet).`))return;
+  const r=await send({to:L.factory,...tx});
+  const x=S.parseAmmoraV4LaunchCreatedReceipt(r,L.factory);
+  tokens.unshift({curve:x.curve,token:x.token,name,symbol});list();await open(x.curve);
 });
 
-let state=initial();
-let pending=null;
-let audio=null;
-let soundOn=false;
-
-try{
-  const saved=JSON.parse(localStorage.getItem(KEY));
-  if(saved&&Array.isArray(saved.tokens)
-    &&Number.isFinite(saved.balance)){
-    state=saved;
+async function older(){
+  const top=from??await pc.getBlockNumber();let hi=top,found=[];
+  for(let i=0;i<8&&found.length<10;i++){
+    const lo=hi-9999n;
+    const ev=await pc.getContractEvents({address:L.factory,abi:S.ammoraLaunchFactoryV4Abi,eventName:'LaunchCreated',fromBlock:lo,toBlock:hi});
+    found.push(...ev.reverse());hi=lo-1n;
   }
-}catch(e){}
-
-function notice(message){
-  $("notice").textContent=message;
+  from=hi;
+  for(const e of found){const {token,curve}=e.args;const [name,symbol]=await Promise.all([read(token,'name'),read(token,'symbol')]);tokens.push({token,curve,name,symbol})}
+  list();say(found.length?'Launches loaded.':'No launches in this range. Press Load older.');
 }
-
-function save(){
-  try{
-    localStorage.setItem(KEY,JSON.stringify(state));
-  }catch(e){
-    notice("Browser storage unavailable.");
+$('more').onclick=run(older);
+function list(){
+  const q=$('q').value.toLowerCase();$('list').replaceChildren();
+  for(const t of tokens.filter(t=>(t.name+t.symbol+t.curve).toLowerCase().includes(q))){
+    const b=document.createElement('button');b.textContent=`${t.name} (${t.symbol})`;b.onclick=run(()=>open(t.curve));$('list').append(b);
   }
 }
+$('q').oninput=()=>{const v=$('q').value.trim();if(V.isAddress(v))run(()=>open(v))();else list()};
 
-const fmt=n=>Number(n).toFixed(4);
-const price=s=>0.01+0.00001*s;
-const cost=(s,q)=>q*(0.01+0.00001*(s+q/2));
-
-const target=1000;
-const feeRate=0.015;
-
-function current(){
-  return state.tokens.find(t=>t.id===state.selected);
+const client=()=>new S.AmmoraV4LaunchCurveClient(pc,cur,core);
+const price=sp=>(Number(sp)/2**64)**2*10**(dec-18);
+async function open(curve){
+  cur=curve;plan=null;$('ok').hidden=true;$('qt').textContent='';
+  state=await client().getState();
+  [dec,sym]=await Promise.all([read(state.baseToken,'decimals'),read(state.baseToken,'symbol')]);
+  $('title').textContent=sym;
+  $('info').textContent=`Token ${state.baseToken} · Curve ${cur} · Fee ${state.currentFeeBps/100}%`;
+  const pct=state.migrationQuoteThreshold?Math.min(100,Number(state.quoteReserve*10000n/state.migrationQuoteThreshold)/100):0;
+  $('gp').value=pct;
+  $('gt').textContent=`${pct}% · ${V.formatEther(state.quoteReserve)} / ${V.formatEther(state.migrationQuoteThreshold)} WETH · `+(state.status===3?'Graduated (trade on the pool)':state.status===2?'Ready to migrate':'Trading on curve');
+  const b=await pc.getBlockNumber();
+  const ev=(await pc.getContractEvents({address:cur,abi:S.ammoraLaunchPoolV4Abi,eventName:'Swap',fromBlock:b-9999n,toBlock:b})).slice(-60).map(e=>e.args);
+  draw(ev);
 }
-
-function el(tag,text,cls){
-  const x=document.createElement(tag);
-  x.textContent=text;
-  if(cls)x.className=cls;
-  return x;
+function draw(ev){
+  const c=$('ch'),x=c.getContext('2d');x.clearRect(0,0,800,300);x.fillStyle='#9fadc9';x.font='14px sans-serif';
+  let buy=0,sell=0;$('hist').replaceChildren();
+  for(const e of ev){const q=Number(V.formatEther(e.baseForQuote?e.amountOut:e.amountIn-e.amountLeft));e.baseForQuote?sell+=q:buy+=q}
+  const total=buy+sell,bp=total?buy/total*100:0;$('pb').style.width=bp+'%';
+  $('pt').textContent=total?`Buy ${bp.toFixed(1)}% · Sell ${(100-bp).toFixed(1)}% (recent volume)`:'No recent trades';
+  if(!ev.length){x.fillText('No trades in the last 10,000 blocks. Current price: '+price(state.sqrtPrice).toExponential(4)+' WETH',20,30);return}
+  const p=ev.map(e=>price(e.nextSqrtPrice)),lo=Math.min(...p)*.999,hi=Math.max(...p)*1.001,y=v=>270-(v-lo)/(hi-lo)*240,w=780/Math.max(20,p.length);
+  x.fillText(hi.toExponential(3),8,20);x.fillText(lo.toExponential(3),8,295);
+  p.forEach((v,i)=>{const o=i?p[i-1]:v,s=ev[i].baseForQuote;x.fillStyle=s?'#ff6f88':'#35d49a';x.fillRect(10+i*w,Math.min(y(o),y(v)),w*.7,Math.max(3,Math.abs(y(o)-y(v))));
+    const d=document.createElement('div');d.style.color=x.fillStyle;d.textContent=`${s?'SELL':'BUY'} at ${v.toExponential(4)} WETH`;$('hist').prepend(d)});
 }
-
-function tone(freq=440){
-  if(!soundOn||!audio)return;
-  try{
-    const o=audio.createOscillator();
-    const g=audio.createGain();
-    o.type="sine";
-    o.frequency.value=freq;
-    g.gain.setValueAtTime(.035,audio.currentTime);
-    g.gain.exponentialRampToValueAtTime(
-      .001,audio.currentTime+.16
-    );
-    o.connect(g);
-    g.connect(audio.destination);
-    o.start();
-    o.stop(audio.currentTime+.17);
-  }catch(e){}
+const units=()=>{const v=$('amt').value.trim(),n=V.parseUnits(v||'0',$('side').value==='buy'?18:dec);if(n<=0n)throw Error('Enter an amount.');return n};
+const reset=()=>{plan=null;$('ok').hidden=true;$('qt').textContent=''};$('amt').oninput=$('side').onchange=reset;
+$('wrap').onclick=run(async()=>{const v=V.parseEther($('amt').value||'0');if(v<=0n)throw Error('Enter an ETH amount.');await send({to:WETH,value:v,data:V.encodeFunctionData({abi:erc,functionName:'deposit'})})});
+async function makePlan(){
+  const amt=units(),sell=$('side').value==='sell';
+  const quote=await client().quoteExactInput(amt,sell),fill=S.classifyAmmoraV4ExactInputFill(quote,sell);
+  if(fill.kind==='terminal-dust'||(fill.kind==='partial'&&!fill.allowPartialFill))throw Error('Curve cannot fill this amount. Try another.');
+  const p=await client().planSwapExactInput({includedAmountIn:amt,baseForQuote:sell,allowPartialFill:fill.allowPartialFill,slippageBps:100,recipient:me,deadline:BigInt(Math.floor(Date.now()/1000)+600)});
+  return {...p,amt,sell,token:sell?state.baseToken:WETH};
 }
-
-$("sound").onclick=async()=>{
-  try{
-    if(!audio)audio=new AudioContext();
-    await audio.resume();
-    soundOn=!soundOn;
-    $("sound").textContent="Sound: "+(soundOn?"On":"Off");
-    if(soundOn)tone(520);
-  }catch(e){
-    notice("Audio unavailable.");
-  }
-};
-
-$("wallet").onclick=()=>{
-  state.connected=!state.connected;
-  save();
-  render();
-  notice(state.connected?
-    "Demo wallet connected.":
-    "Demo wallet disconnected.");
-  tone();
-};
-
-$("create").onclick=()=>{
-  $("createForm").reset();
-  $("createDialog").showModal();
-};
-
-$("cancel").onclick=()=>$("createDialog").close();
-
-$("createForm").onsubmit=e=>{
-  e.preventDefault();
-
-  const name=$("name").value.trim();
-  const symbol=$("symbol").value.trim().toUpperCase();
-
-  if(!name||!/^[A-Z0-9]{2,10}$/.test(symbol))return;
-
-  const id=Date.now().toString(36)
-    +Math.random().toString(36).slice(2,8);
-
-  state.tokens.unshift({
-    id,name,symbol,
-    supply:0,
-    holdings:0,
-    history:[]
-  });
-
-  state.selected=id;
-  $("createDialog").close();
-  save();
-  render();
-  notice("Demo token created.");
-  tone(600);
-};
-
-function draw(t){
-  const c=$("chart");
-  const ctx=c.getContext("2d");
-  const w=c.width,h=c.height;
-
-  ctx.clearRect(0,0,w,h);
-
-  const data=t.history.slice(-60);
-  const vals=[price(0),...data.flatMap(v=>[v.open,v.close])];
-
-  let lo=Math.min(...vals);
-  let hi=Math.max(...vals);
-  const pad=Math.max((hi-lo)*.15,.0001);
-
-  lo-=pad;
-  hi+=pad;
-
-  const y=v=>h-32-(v-lo)/(hi-lo)*(h-54);
-
-  ctx.font="13px Arial";
-  ctx.strokeStyle="#26334b";
-  ctx.fillStyle="#9aaac5";
-
-  for(let i=0;i<5;i++){
-    const v=lo+(hi-lo)*i/4;
-    const yy=y(v);
-    ctx.beginPath();
-    ctx.moveTo(12,yy);
-    ctx.lineTo(w-80,yy);
-    ctx.stroke();
-    ctx.fillText(v.toFixed(5),w-75,yy+4);
-  }
-
-  if(!data.length){
-    ctx.fillText("No trades yet",25,35);
-    return;
-  }
-
-  const step=(w-100)/Math.max(data.length,12);
-  const bw=Math.max(3,step*.62);
-
-  data.forEach((v,i)=>{
-    const x=18+step*(i+.5);
-    const a=y(v.open),b=y(v.close);
-
-    ctx.fillStyle=ctx.strokeStyle=
-      v.side==="buy"?"#36d5a0":"#ff7088";
-
-    ctx.beginPath();
-    ctx.moveTo(x,Math.min(a,b)-3);
-    ctx.lineTo(x,Math.max(a,b)+3);
-    ctx.stroke();
-
-    ctx.fillRect(
-      x-bw/2,Math.min(a,b),
-      bw,Math.max(2,Math.abs(a-b))
-    );
-  });
-
-  ctx.fillStyle="#9aaac5";
-  ctx.fillText("Recent trades",16,h-8);
-}
-
-function render(){
-  $("wallet").textContent=state.connected?
-    "Disconnect Demo Wallet":"Connect Demo Wallet";
-
-  $("balance").textContent=
-    "Demo balance: "+fmt(state.balance)+" units";
-
-  const list=$("list");
-  list.replaceChildren();
-
-  const q=$("search").value.toLowerCase();
-
-  for(const t of state.tokens.filter(t=>
-    (t.name+" "+t.symbol).toLowerCase().includes(q))){
-
-    const b=el("button","","tile"+
-      (t.id===state.selected?" active":""));
-
-    b.append(
-      el("b",t.name+" ("+t.symbol+")"),
-      el("small","Price: "+fmt(price(t.supply)))
-    );
-
-    b.onclick=()=>{
-      state.selected=t.id;
-      save();
-      render();
-      tone(380);
-    };
-
-    list.append(b);
-  }
-
-  if(!list.children.length){
-    list.append(el("p","No matching tokens."));
-  }
-
-  const t=current();
-
-  $("empty").hidden=!!t;
-  $("terminal").hidden=!t;
-
-  if(!t)return;
-
-  $("title").textContent=t.name+" ("+t.symbol+")";
-
-  const stats=$("stats");
-  stats.replaceChildren();
-
-  for(const [label,value] of [
-    ["Price",fmt(price(t.supply))],
-    ["Holdings",fmt(t.holdings)],
-    ["Curve supply",fmt(t.supply)],
-    ["Trades",t.history.length]
-  ]){
-    const d=el("div","","stat");
-    d.append(el("small",label),el("b",value));
-    stats.append(d);
-  }
-
-  draw(t);
-
-  const buys=t.history
-    .filter(v=>v.side==="buy")
-    .reduce((a,v)=>a+v.amount,0);
-
-  const sells=t.history
-    .filter(v=>v.side==="sell")
-    .reduce((a,v)=>a+v.amount,0);
-
-  const total=buys+sells;
-  const bp=total?buys/total*100:0;
-  const sp=total?100-bp:0;
-
-  $("buybar").style.width=bp+"%";
-  $("sellbar").style.width=sp+"%";
-
-  $("pressure").textContent=
-    "Buy "+bp.toFixed(1)+"% · Sell "+sp.toFixed(1)+
-    "% · Volume "+fmt(total)+" demo units";
-
-  const progress=Math.min(100,t.supply/target*100);
-  $("progress").value=progress;
-  $("graduation").textContent=
-    progress.toFixed(1)+"% of demo target";
-
-  $("buy").disabled=!state.connected||t.supply>=target;
-  $("sell").disabled=!state.connected||t.holdings<=0;
-
-  const hist=$("history");
-  hist.replaceChildren();
-
-  if(!t.history.length){
-    hist.append(el("p","No trades yet."));
-  }
-
-  for(const v of [...t.history].reverse()){
-    hist.append(el("div",
-      v.side.toUpperCase()+" "+fmt(v.qty)+" "+t.symbol+
-      " · Total "+fmt(v.total)+" · Fee "+fmt(v.fee),
-      "history "+(v.side==="buy"?"green":"red")
-    ));
-  }
-}
-
-$("search").oninput=render;
-
-function makeQuote(side){
-  const t=current();
-  const qty=Number($("qty").value);
-
-  if(!state.connected||!t||
-     !Number.isFinite(qty)||qty<=0){
-    notice("Connect demo wallet and enter a valid quantity.");
-    return null;
-  }
-
-  if(side==="buy"&&t.supply+qty>target){
-    notice("Quantity exceeds demo target.");
-    return null;
-  }
-
-  if(side==="sell"&&qty>t.holdings){
-    notice("Not enough demo tokens.");
-    return null;
-  }
-
-  const amount=side==="buy"?
-    cost(t.supply,qty):
-    cost(t.supply-qty,qty);
-
-  const fee=amount*feeRate;
-  const total=side==="buy"?amount+fee:amount-fee;
-
-  if(side==="buy"&&total>state.balance){
-    notice("Insufficient demo balance.");
-    return null;
-  }
-
-  return {id:t.id,side,qty,amount,fee,total};
-}
-
-function preview(side){
-  const q=makeQuote(side);
-  if(!q)return;
-
-  pending=q;
-
-  $("quote").textContent=
-    side.toUpperCase()+" "+fmt(q.qty)+" "+current().symbol+
-    " · Demo fee (1.5%): "+fmt(q.fee)+
-    " · "+(side==="buy"?"Pay ":"Receive ")+
-    fmt(q.total)+" demo units.";
-
-  $("preview").showModal();
-}
-
-$("buy").onclick=()=>preview("buy");
-$("sell").onclick=()=>preview("sell");
-
-$("back").onclick=()=>{
-  pending=null;
-  $("preview").close();
-};
-
-$("confirm").onclick=()=>{
-  if(!pending)return;
-
-  const q=makeQuote(pending.side);
-  const t=current();
-
-  if(!q||q.id!==pending.id||q.qty!==pending.qty){
-    $("preview").close();
-    pending=null;
-    return;
-  }
-
-  const open=price(t.supply);
-
-  if(q.side==="buy"){
-    state.balance-=q.total;
-    t.supply+=q.qty;
-    t.holdings+=q.qty;
-  }else{
-    state.balance+=q.total;
-    t.supply=Math.max(0,t.supply-q.qty);
-    t.holdings=Math.max(0,t.holdings-q.qty);
-  }
-
-  t.history.push({
-    ...q,open,close:price(t.supply)
-  });
-
-  pending=null;
-  $("preview").close();
-
-  save();
-  render();
-  notice("Demo trade completed.");
-  tone(q.side==="buy"?660:330);
-};
-
-render();
-</script>
-</body>
-</html>
+$('pv').onclick=run(async()=>{
+  if(!cur)throw Error('Pick a token first.');if(!wc)await connect();
+  plan=await makePlan();const d=plan.sell?18:dec, u=plan.sell?'WETH':sym;
+  $('qt').textContent=`Receive about ${V.formatUnits(plan.quote.amountOut,d)} ${u} · minimum ${V.formatUnits(plan.quote.minimumAmountOut,d)} · fee (raw units) ${plan.quote.fee} · slippage 1%`;
+  $('ok').hidden=false;
+});
+$('ok').onclick=run(async()=>{
+  if(!plan)return;const {amt,token,transaction}=plan;
+  if(await read(token,'balanceOf',[me])<amt)throw Error(plan.sell?'Not enough tokens.':'Not enough WETH. Wrap ETH first.');
+  const approvals=await S.planERC20Approvals(pc,me,[{token,spender:transaction.to,amount:amt}]);
+  for(const a of approvals)for(const t of a.transactions)await send(t);
+  await send((await makePlan()).transaction);
+  reset();await open(cur);
+});
+run(async()=>{await loadConfigs();await older()})();
+</script></body></html>
